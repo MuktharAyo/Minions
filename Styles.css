@@ -1,0 +1,690 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--main-bg);
+}
+
+:root {
+    --main-bg: rgb(245, 163, 55);
+
+    --body-color: rgb(251, 214, 101);
+    --glass: rgb(165, 167, 168);
+    --glass-belt: rgb(74, 73, 67);
+    --glass-belt2: hsl(51, 5%, 20%);
+    --eye: rgb(158, 77, 16);
+    --eye-dot: rgb(26, 23, 17);
+    --mouth: rgb(36, 8, 4);
+    --tongue: rgb(120, 49, 46);
+    --cloth: hsl(205, 46%, 38%);
+    --cloth-body: hsl(205, 46%, 44%);
+    --glove: rgb(51, 51, 49);
+
+    --white: rgb(255, 255, 255);
+}
+
+main {
+    position: relative;
+
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 50px 100px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.character {
+    position: relative;
+    max-width: 340px;
+    height: 540px;
+
+    /* border: 1px solid rgb(0, 0, 0); */
+}
+
+.head {
+    position: relative;
+    background-color: var(--body-color);
+    height: 300px;
+    width: 340px;
+    border-radius: 45% 45% 0 0;
+}
+
+.glass-container {
+    position: absolute;
+    top: 60px;
+    width: 100%;
+    height: 50%;
+
+    /* border: 1px solid red; */
+}
+
+.glass {
+    position: absolute;
+    z-index: 2;
+
+    width: 140px;
+    height: 140px;
+    border: 18px solid var(--glass);
+    border-radius: 50%;
+
+    overflow: hidden;
+}
+
+.glass_left {
+    left: 28px;
+}
+
+.glass_strap {
+    position: absolute;
+    top: 40%;
+
+    height: 16px;
+    background: var(--glass-belt);
+}
+
+.glass_strap.left {
+    left: -4px;
+
+    width: 40px;
+    border-radius: 50px 0 0 50px;
+    transform: skewY(-5deg);
+
+}
+
+.glass_strap.right {
+    right: -4px;
+
+    width: 52px;
+    border-radius: 0 50px 50px 0;
+    transform: skewY(5deg);
+}
+
+.glass_strap::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+
+    height: 16px;
+    background: var(--glass-belt2);
+    box-shadow: 0 -1px 0 0 rgb(0, 0, 0, 0.8);
+}
+
+.glass_strap.left::after {
+    left: 0;
+
+    width: 40px;
+    border-radius: 50px 0 0 50px;
+}
+
+.glass_strap.right::after {
+    right: 0;
+
+    width: 52px;
+    border-radius: 0 50px 50px 0;
+}
+
+.glass_right {
+    right: 38px;
+}
+
+.glass .eye {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+
+    width: 103.5px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.glass .eye .eye_dot {
+    position: absolute;
+    top: 36px;
+
+    width: 28px;
+    height: 28px;
+    background: var(--eye);
+    border-radius: 50px;
+    border: 1px solid var(--eye-dot);
+}
+
+.glass_left .eye .eye_dot {
+    right: 36px;
+}
+
+.glass_right .eye .eye_dot {
+    left: 36px;
+}
+
+.glass .eye .eye_dot::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    z-index: 0;
+
+    width: 14px;
+    height: 14px;
+    background: var(--eye-dot);
+    border-radius: 50px;
+}
+
+.glass_left .eye .eye_dot::after {
+    right: 6px;
+}
+
+.glass_right .eye .eye_dot::after {
+    left: 6px;
+}
+
+.glass .eye .eye_dot::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    z-index: 1;
+
+    width: 6px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 50px;
+}
+
+.glass_left .eye .eye_dot::before,
+.glass_right .eye .eye_dot::before {
+    right: 8px;
+}
+
+.mouth {
+    position: absolute;
+    bottom: 10%;
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+
+    width: 130px;
+    height: 36px;
+    background: var(--mouth);
+    overflow: hidden;
+
+    border-radius: 0 0 30px 30px;
+    /* clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); */
+}
+
+.mouth_mask {
+    position: absolute;
+    bottom: 18%;
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+    z-index: 1;
+
+    width: 140px;
+    height: 20px;
+    background: var(--body-color);
+    border-radius: 0 0 100% 100%;
+
+}
+
+.teeth {
+    position: absolute;
+
+    width: 36px;
+    height: 24px;
+    background: var(--white);
+    border-left: 1px solid rgb(0, 0, 0, 0.5);
+    border-right: 1px solid rgb(0, 0, 0, 0.5);
+}
+
+.minion_one .teeth:nth-of-type(1) {
+    left: -14px;
+    border-radius: 0 0 20% 0;
+}
+
+.minion_one .teeth:nth-of-type(2) {
+    width: 46px;
+    height: 24px;
+
+    left: 21px;
+    border-radius: 0 0 40% 20%;
+}
+
+.minion_one .teeth:nth-of-type(3) {
+    width: 46px;
+    height: 24px;
+
+    right: 19px;
+    border-radius: 0 0 20% 40%;
+}
+
+.minion_one .teeth:nth-of-type(4) {
+    right: -16px;
+    border-radius: 0 0 0 20%;
+}
+
+.tongue::before,
+.tongue::after {
+    content: "";
+    position: absolute;
+    bottom: -30%;
+
+    width: 50%;
+    height: 20px;
+    background: var(--tongue);
+    border-radius: 45%;
+}
+
+.tongue::after {
+    right: 0;
+}
+
+.character .body {
+    position: relative;
+
+    background-color: var(--body-color);
+    height: 200px;
+    width: 340px;
+
+    border-radius: 0 0 42% 42%;
+}
+
+.cloth {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+}
+
+.cloth::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    z-index: 1;
+
+    width: 60%;
+    height: 50%;
+
+    background: var(--cloth-body);
+    border-radius: 20px 20px 0 0;
+}
+
+.cloth::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 50%;
+
+    background: var(--cloth-body);
+    border-radius: 0 0 42% 42%;
+}
+
+.cloth .pocket {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index: 2;
+
+    width: 80px;
+    height: 70px;
+    background: var(--cloth);
+    border-radius: 2px 2px 50% 50%;
+}
+
+.cloth .cloth_hand,
+.cloth .cloth_hand {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+
+    width: 130px;
+    height: 30px;
+    background: var(--cloth);
+    border-radius: 2px;
+}
+
+.cloth .left {
+    left: -20px;
+    transform: rotate(20deg);
+}
+
+.cloth .right {
+    right: -20px;
+    transform: rotate(-20deg);
+}
+
+.cloth .left::before,
+.cloth .right::before {
+    content: "";
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+.cloth .left::before {
+    top: 3px;
+    right: 10px;
+}
+
+.cloth .right::before {
+    top: 3px;
+    left: 10px;
+}
+
+.cloth .left::after,
+.cloth .right::after {
+    content: "";
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+    background: black;
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+.cloth .left::after {
+    top: 8px;
+    right: 15px;
+}
+
+.cloth .right::after {
+    top: 8px;
+    left: 15px;
+}
+
+.minion_one .arm {
+    position: absolute;
+    top: 62%;
+    width: 24px;
+    height: 160px;
+
+    background: var(--body-color);
+}
+
+.minion_one .arm.left {
+    left: -24px;
+    border-radius: 50px 0 0 0;
+}
+
+.minion_one .arm.right {
+    right: -24px;
+    border-radius: 0 50px 0 0;
+}
+
+.glove {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+
+    border: 32px solid transparent;
+    border-top-color: var(--glove);
+}
+
+.arm.left .glove::before,
+.arm.right .glove::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+
+    width: 30px;
+    height: 40px;
+    background: var(--glove);
+    border-radius: 0 0 50% 50%;
+}
+
+.arm.left .glove::after,
+.arm.right .glove::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+
+    width: 30px;
+    height: 30px;
+    background: var(--glove);
+    border-radius: 50%;
+}
+
+.arm.left .glove::after {
+    left: -10px;
+}
+
+.arm.right .glove::after {
+    right: -10px;
+}
+
+.legs {
+    position: absolute;
+    top: 92%;
+
+    width: 60px;
+    height: 34px;
+
+    background: var(--cloth);
+}
+
+.legs.left {
+    left: 31%;
+    clip-path: polygon(100% 0, 0 0, 30% 100%, 100% 100%);
+
+}
+
+.legs.right {
+    right: 31%;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+
+}
+
+.shoe {
+    position: absolute;
+    top: 98%;
+
+    width: 70px;
+    height: 30px;
+    background: var(--glove);
+    z-index: 7;
+}
+
+.shoe.left {
+    left: 28%;
+    border-radius: 50% 0 0 0;
+}
+
+.shoe.right {
+    right: 28%;
+    border-radius: 0 50% 0 0;
+}
+
+.shoe.left::after,
+.shoe.right::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    width: 72px;
+    height: 4px;
+    background: #000;
+}
+
+.shoe.left::after {
+    left: -2px;
+    border-radius: 170px 0 0 170px;
+}
+
+.shoe.right::after {
+    right: -2px;
+    border-radius: 0 170px 170px 0;
+}
+
+/* Minion_two Styles */
+
+.minion_two .glass .eye {
+    top: 14px;
+    bottom: unset;
+    margin-block: unset;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+
+    width: 110px;
+    height: 70px;
+    border-radius: 100% 100% 80% 80%;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0 70%);
+
+    overflow: hidden;
+}
+
+.minion_two .glass .eye .eye_dot {
+    top: 30px;
+}
+
+.minion_two .glass_left .eye .eye_dot,
+.minion_two .glass_right .eye .eye_dot {
+    left: -5px;
+}
+
+.minion_two .mouth {
+    width: 90px;
+    height: 32px;
+
+    transform: skewY(-10deg);
+}
+
+.minion_two .mouth_mask {
+    width: 96px;
+
+    border-radius: 0 0 100% 100%;
+    transform: skewY(-12deg);
+
+}
+
+.minion_two .teeth_upper {
+    z-index: 2;
+}
+
+.minion_two .teeth:nth-of-type(1) {
+    left: -13px;
+    border-radius: 0 0 20% 0;
+}
+
+.minion_two .teeth:nth-of-type(2) {
+    width: 36px;
+    height: 24px;
+
+    left: 22px;
+    border-radius: 0 0 40% 40%;
+}
+
+.minion_two .teeth:nth-of-type(3) {
+    width: 36px;
+    height: 24px;
+
+    right: -3px;
+    border-radius: 0 0 0 40%;
+}
+
+.minion_two .teeth_lower {
+    bottom: -10px;
+}
+
+.minion_two .teeth:nth-of-type(4) {
+    width: 36px;
+    height: 24px;
+
+    left: -10px;
+    border-radius: 0 40% 0 0;
+}
+
+.minion_two .teeth:nth-of-type(5) {
+    width: 36px;
+    height: 24px;
+
+    left: 24px;
+    border-radius: 40% 40% 0 0;
+}
+
+.minion_two .teeth:nth-of-type(6) {
+    right: -4px;
+    border-radius: 40% 0 0 0;
+}
+
+.minion_two .arm {
+    position: absolute;
+    top: 59%;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+
+    border: 25px solid var(--body-color);
+}
+
+.minion_two .arm.left_arm {
+    left: -28px;
+    transform: rotate(45deg);
+}
+
+.minion_two .arm.right_arm {
+    right: -28px;
+    transform: rotate(-45deg);
+}
+
+.shadow {
+    width: 260px;
+    height: 74px;
+    border-radius: 100%;
+    --shadow: rgb(0, 0, 0, 0.15);
+    background: var(--shadow);
+
+    position: absolute;
+    top: 95%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    z-index: -1;
+}
+
+@media (max-width:990px) {
+    main {
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .minion_two .glass .eye .eye_dot {
+        top: -4px;
+    }
+
+    .minion_two .glass_left .eye .eye_dot,
+    .minion_two .glass_right .eye .eye_dot {
+        left: 0;
+        right: 0;
+        margin-inline: auto;
+    }
+
+    @media (max-width:550px) {
+        main {
+            gap: 10px;
+        }
+
+        .character {
+            transform: scale(0.8);
+        }
+
+    }
+}
